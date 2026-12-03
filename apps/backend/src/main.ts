@@ -1,14 +1,8 @@
-import { config } from 'dotenv';
-import { join } from 'path';
+import './dotenv';
 import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter';
-
-const dotenvResult = config({ path: join(__dirname, '..', '.env') });
-if (dotenvResult.error && dotenvResult.error.code !== 'ENOENT') {
-  throw dotenvResult.error;
-}
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

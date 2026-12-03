@@ -1,0 +1,18 @@
+html[data-theme="oscuro"] {
+  color-scheme: dark;
+  --theme-primary: #343a40;
+  --theme-primary-dark: #212529;
+  --theme-accent: #adb5bd;
+  --theme-background: #17191c;
+  --theme-surface: #222529;
+  --theme-surface-alt: #2b2f34;
+  --theme-ink: #e9ecef;
+  --theme-muted: #adb5bd;
+  --theme-line: #454b52;
+  --theme-hover: #343a40;
+  --theme-scrollbar-track: #2b2f34;
+  --theme-scrollbar-thumb: #6c757d;
+  --theme-on-primary: #f8f9fa;
+  --theme-primary-hover: #495057;
+  --theme-shadow: rgb(0 0 0 / 40%);
+}

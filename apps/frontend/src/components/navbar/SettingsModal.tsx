@@ -2,17 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { HiAdjustmentsHorizontal, HiArchiveBox, HiArrowDownTray, HiArrowPath, HiBell, HiCheck, HiChevronDown, HiClock, HiCodeBracket, HiPaintBrush } from "react-icons/hi2";
+import { HiAdjustmentsHorizontal, HiArchiveBox, HiArrowDownTray, HiBell, HiCheck, HiChevronDown, HiClock, HiCodeBracket, HiPaintBrush } from "react-icons/hi2";
+import type { Theme } from "@/module/ThemeProvider";
 
 interface SettingsModalProps {
   onClose: () => void;
   developerMode: boolean;
   onDeveloperModeChange: (enabled: boolean) => void;
+  selectedTheme: Theme;
+  onThemeChange: (theme: Theme) => void;
 }
 
-export function SettingsModal({ onClose, developerMode, onDeveloperModeChange }: SettingsModalProps) {
-  const [activeTab, setActiveTab] = useState<"sistema" | "temas" | "backups" | "actualizacion">("sistema");
-  const [selectedTheme, setSelectedTheme] = useState("Claro");
+export function SettingsModal({ onClose, developerMode, onDeveloperModeChange, selectedTheme, onThemeChange }: SettingsModalProps) {
+  const [activeTab, setActiveTab] = useState<"sistema" | "temas" | "backups">("sistema");
   const [backupFrequency, setBackupFrequency] = useState("Cada semana");
   const [frequencyMenuOpen, setFrequencyMenuOpen] = useState(false);
   const buttonMotion = "transition duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#04a777]/40";
@@ -68,12 +70,9 @@ export function SettingsModal({ onClose, developerMode, onDeveloperModeChange }:
           <button type="button" role="tab" aria-selected={activeTab === "backups"} onClick={() => setActiveTab("backups")} className={`${buttonMotion} flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold max-sm:px-2.5 ${activeTab === "backups" ? "border-[#025f51] text-[#025f51]" : "border-transparent text-[#657570] hover:text-[#18342f]"}`}>
             <HiArchiveBox aria-hidden="true" />Backups
           </button>
-          <button type="button" role="tab" aria-selected={activeTab === "actualizacion"} onClick={() => setActiveTab("actualizacion")} className={`${buttonMotion} flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold max-sm:px-2.5 ${activeTab === "actualizacion" ? "border-[#025f51] text-[#025f51]" : "border-transparent text-[#657570] hover:text-[#18342f]"}`}>
-            <HiArrowPath aria-hidden="true" /><span className="max-sm:hidden">Actualización</span><span className="sm:hidden">App</span>
-          </button>
         </nav>
 
-        <div className="flex min-h-[350px] flex-col gap-4 overflow-y-auto px-6 py-5 max-sm:min-h-[320px] max-sm:px-4 max-sm:py-4">
+        <div data-settings-content className="flex min-h-[350px] flex-col gap-4 overflow-y-auto px-6 py-5 max-sm:min-h-[320px] max-sm:px-4 max-sm:py-4">
           {activeTab === "sistema" && <section className="flex flex-col" aria-labelledby="settings-system-title" role="tabpanel">
             <div className="pb-4">
               <h3 id="settings-system-title" className="text-base font-semibold text-[#18342f]">Opciones del sistema</h3>
@@ -112,8 +111,8 @@ export function SettingsModal({ onClose, developerMode, onDeveloperModeChange }:
                 INTERFAZ
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-3 py-4 max-sm:gap-2">
-              <button type="button" onClick={() => setSelectedTheme("Claro")} aria-pressed={selectedTheme === "Claro"} className={`${buttonMotion} group relative flex flex-col items-center gap-3 border px-4 py-4 text-center ${selectedTheme === "Claro" ? "border-[#358568] bg-[#f3f8f5] shadow-[0_0_0_2px_rgba(53,133,104,0.1)]" : "border-[#d7e2de] bg-white hover:border-[#9bb9ae]"}`}>
+            <div className="grid grid-cols-2 gap-3 py-4 sm:grid-cols-4 max-sm:gap-2">
+              <button type="button" onClick={() => onThemeChange("claro")} aria-pressed={selectedTheme === "claro"} className={`${buttonMotion} theme-preview group relative flex flex-col items-center gap-3 border px-4 py-4 text-center ${selectedTheme === "claro" ? "border-[#358568] bg-[#f3f8f5] shadow-[0_0_0_2px_rgba(53,133,104,0.1)]" : "border-[#d7e2de] bg-white hover:border-[#9bb9ae]"}`}>
                 <span className="flex h-16 w-24 flex-col overflow-hidden rounded-lg border border-[#e5e7eb] bg-white shadow-inner">
                   <span className="h-3 w-full bg-[#f8fafc]" />
                   <span className="flex flex-1 gap-1 p-1">
@@ -122,9 +121,9 @@ export function SettingsModal({ onClose, developerMode, onDeveloperModeChange }:
                   </span>
                 </span>
                 <span className="text-sm font-medium text-[#18342f]">Claro</span>
-                {selectedTheme === "Claro" && <HiCheck className="absolute right-3 top-3 text-lg text-[#075c4c]" aria-hidden="true" />}
+                {selectedTheme === "claro" && <HiCheck className="absolute right-3 top-3 text-lg text-[#075c4c]" aria-hidden="true" />}
               </button>
-              <button type="button" onClick={() => setSelectedTheme("Oscuro")} aria-pressed={selectedTheme === "Oscuro"} className={`${buttonMotion} relative flex flex-col items-center gap-3 border px-4 py-4 text-center ${selectedTheme === "Oscuro" ? "border-[#358568] bg-[#f3f8f5] shadow-[0_0_0_2px_rgba(53,133,104,0.1)]" : "border-[#d7e2de] bg-white hover:border-[#9bb9ae]"}`}>
+              <button type="button" onClick={() => onThemeChange("oscuro")} aria-pressed={selectedTheme === "oscuro"} className={`${buttonMotion} theme-preview relative flex flex-col items-center gap-3 border px-4 py-4 text-center ${selectedTheme === "oscuro" ? "border-[#358568] bg-[#f3f8f5] shadow-[0_0_0_2px_rgba(53,133,104,0.1)]" : "border-[#d7e2de] bg-white hover:border-[#9bb9ae]"}`}>
                 <span className="flex h-16 w-24 flex-col overflow-hidden rounded-lg border border-[#1f2937] bg-[#0f172a] shadow-inner">
                   <span className="h-3 w-full bg-[#111827]" />
                   <span className="flex flex-1 gap-1 p-1">
@@ -133,9 +132,9 @@ export function SettingsModal({ onClose, developerMode, onDeveloperModeChange }:
                   </span>
                 </span>
                 <span className="text-sm font-medium text-[#111827]">Oscuro</span>
-                {selectedTheme === "Oscuro" && <HiCheck className="absolute right-3 top-3 text-lg text-[#075c4c]" aria-hidden="true" />}
+                {selectedTheme === "oscuro" && <HiCheck className="absolute right-3 top-3 text-lg text-[#075c4c]" aria-hidden="true" />}
               </button>
-              <button type="button" onClick={() => setSelectedTheme("Sistema")} aria-pressed={selectedTheme === "Sistema"} className={`${buttonMotion} relative flex flex-col items-center gap-3 border px-4 py-4 text-center ${selectedTheme === "Sistema" ? "border-[#358568] bg-[#f3f8f5] shadow-[0_0_0_2px_rgba(53,133,104,0.1)]" : "border-[#d7e2de] bg-white hover:border-[#9bb9ae]"}`}>
+              <button type="button" onClick={() => onThemeChange("sistema")} aria-pressed={selectedTheme === "sistema"} className={`${buttonMotion} theme-preview relative flex flex-col items-center gap-3 border px-4 py-4 text-center ${selectedTheme === "sistema" ? "border-[#358568] bg-[#f3f8f5] shadow-[0_0_0_2px_rgba(53,133,104,0.1)]" : "border-[#d7e2de] bg-white hover:border-[#9bb9ae]"}`}>
                 <span className="flex h-16 w-24 overflow-hidden rounded-lg border border-[#e5e7eb] bg-white shadow-inner">
                   <span className="flex h-full w-1/2 flex-col">
                     <span className="h-3 w-full bg-[#f8fafc]" />
@@ -153,7 +152,21 @@ export function SettingsModal({ onClose, developerMode, onDeveloperModeChange }:
                   </span>
                 </span>
                 <span className="text-sm font-medium text-[#111827]">Sistema</span>
-                {selectedTheme === "Sistema" && <HiCheck className="absolute right-3 top-3 text-lg text-[#075c4c]" aria-hidden="true" />}
+                {selectedTheme === "sistema" && <HiCheck className="absolute right-3 top-3 text-lg text-[#075c4c]" aria-hidden="true" />}
+              </button>
+              <button type="button" onClick={() => onThemeChange("excel")} aria-pressed={selectedTheme === "excel"} className={`${buttonMotion} theme-preview relative flex flex-col items-center gap-3 border px-4 py-4 text-center ${selectedTheme === "excel" ? "border-[#358568] bg-[#f3f8f5] shadow-[0_0_0_2px_rgba(53,133,104,0.1)]" : "border-[#d7e2de] bg-white hover:border-[#9bb9ae]"}`}>
+                <span className="flex h-16 w-24 flex-col overflow-hidden rounded-lg border border-[#d7e2de] bg-white shadow-inner">
+                  <span className="h-3 w-full bg-[#025f51]" />
+                  <span className="flex flex-1 flex-col gap-1 p-1">
+                    <span className="h-2 w-full rounded-sm bg-[#e8f4f0]" />
+                    <span className="flex flex-1 gap-1">
+                      <span className="w-4 rounded-sm bg-[#d5e8df]" />
+                      <span className="flex-1 rounded-sm border border-[#e5eee9] bg-white" />
+                    </span>
+                  </span>
+                </span>
+                <span className="text-sm font-medium text-[#111827]">Excel</span>
+                {selectedTheme === "excel" && <HiCheck className="absolute right-3 top-3 text-lg text-[#075c4c]" aria-hidden="true" />}
               </button>
             </div>
           </section>}
@@ -214,31 +227,12 @@ export function SettingsModal({ onClose, developerMode, onDeveloperModeChange }:
             </div>
           </section>}
 
-          {activeTab === "actualizacion" && <section className="flex flex-col" aria-labelledby="settings-updates-title" role="tabpanel">
-            <div className="border-b border-[#e3ebe7] pb-4">
-              <h3 id="settings-updates-title" className="text-base font-semibold text-[#18342f]">Actualizaciones</h3>
-              <p className="mt-1 text-sm text-[#657570]">Información de versión de AnlinetDB Desktop</p>
-            </div>
-            <div className="flex items-center gap-4 py-4 max-sm:gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#e8f4f0] text-[#025f51]">
-                <HiArrowPath aria-hidden="true" />
-              </div>
-              <div className="flex-1">
-                <strong className="text-sm text-[#18342f]">AnlinetDB Desktop</strong>
-                <p className="text-sm text-[#657570]">Versión actual</p>
-              </div>
-              <button type="button" onClick={async () => { const r = await (window as any).api?.updateApp?.(); alert(r?.ok ? "Actualizado" : "Error: " + (r?.error || "")); }} className={`${buttonMotion} inline-flex shrink-0 items-center gap-2 border border-[#d7e2de] px-4 py-2 text-sm font-medium text-[#025f51] hover:bg-[#e8f4f0] max-sm:px-2.5`}>
-                <HiArrowPath aria-hidden="true" />
-                <span>Buscar actualización</span>
-              </button>
-            </div>
-          </section>}
         </div>
 
         <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-[#dfe8e3] bg-white px-6 py-4 max-sm:px-4">
           <span className="flex items-center gap-2 text-sm text-[#657570]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#04a777]" />
-            Tus preferencias son solo visuales
+            El tema seleccionado se guarda en este dispositivo
           </span>
           <button
             type="button"

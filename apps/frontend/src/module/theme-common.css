@@ -1,0 +1,440 @@
+html[data-theme] {
+  background: var(--theme-background);
+  color: var(--theme-ink);
+  scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
+}
+
+html[data-theme] body {
+  background: var(--theme-background);
+  color: var(--theme-ink);
+}
+
+html[data-theme] .auth-container {
+  background-color: var(--theme-background);
+}
+
+html[data-theme] .auth-card {
+  border-color: var(--theme-line);
+  background-color: var(--theme-surface);
+  box-shadow: 0 8px 24px var(--theme-shadow);
+}
+
+html[data-theme] .auth-card h1,
+html[data-theme] .auth-redirect a,
+html[data-theme] .input-group input:focus + span,
+html[data-theme] .input-group input:valid + span,
+html[data-theme] .registro-input input:focus + label span,
+html[data-theme] .registro-input input:valid + label span {
+  color: var(--theme-primary);
+}
+
+html[data-theme] .auth-subtitle,
+html[data-theme] .auth-redirect,
+html[data-theme] .auth-footer,
+html[data-theme] .input-group span,
+html[data-theme] .registro-input label span {
+  color: var(--theme-muted);
+}
+
+html[data-theme] .input-group input,
+html[data-theme] .registro-input input {
+  border-color: var(--theme-line);
+  background-color: var(--theme-surface);
+  color: var(--theme-ink);
+}
+
+html[data-theme] .input-group span,
+html[data-theme] .registro-input label span {
+  background-color: var(--theme-surface);
+}
+
+html[data-theme] .input-group input:focus,
+html[data-theme] .registro-input input:focus {
+  border-color: var(--theme-primary);
+}
+
+html[data-theme] .auth-button {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+
+html[data-theme] .auth-button:hover {
+  background: var(--theme-primary-dark);
+}
+
+html[data-theme] .dashboard,
+html[data-theme] .dashboard-main,
+html[data-theme] .vc-view,
+html[data-theme] .estadisticas-view {
+  background-color: var(--theme-background);
+  color: var(--theme-ink);
+}
+
+html[data-theme] .dashboard-header nav,
+html[data-theme] .dashboard-table thead {
+  background-color: var(--theme-primary);
+}
+
+html[data-theme] .dashboard-table thead {
+  color: var(--theme-on-primary);
+}
+
+html[data-theme] .dashboard-table-wrap,
+html[data-theme] .dashboard-table td,
+html[data-theme] .dashboard-filter-button,
+html[data-theme] .dashboard-table-search,
+html[data-theme] .dashboard-month-menu,
+html[data-theme] .dashboard-state-option,
+html[data-theme] .dashboard-label-summary-panel,
+html[data-theme] .dashboard-label-selected-chip,
+html[data-theme] .vc-card,
+html[data-theme] .vc-total,
+html[data-theme] .vc-state,
+html[data-theme] .estadisticas-metric,
+html[data-theme] .estadisticas-analisis,
+html[data-theme] .form-kit__card {
+  background-color: var(--theme-surface);
+  color: var(--theme-ink);
+  border-color: var(--theme-line);
+}
+
+html[data-theme] .dashboard-table tbody tr:nth-child(even),
+html[data-theme] .dashboard-table tbody tr:hover,
+html[data-theme] .dashboard-filter-button:hover,
+html[data-theme] .dashboard-month-menu button,
+html[data-theme] .dashboard-month-menu button:hover,
+html[data-theme] .dashboard-tag-filter-option:hover,
+html[data-theme] .dashboard-state-option:hover,
+html[data-theme] .dashboard-label-summary-close:hover,
+html[data-theme] .vc-capacity-track,
+html[data-theme] .estadisticas-periodos,
+html[data-theme] .estadisticas-tabs,
+html[data-theme] .estadisticas-tipos-grafica {
+  background-color: var(--theme-surface-alt);
+}
+
+html[data-theme] .dashboard-table td,
+html[data-theme] .dashboard-table-search,
+html[data-theme] .dashboard-tag-filter-option,
+html[data-theme] .dashboard-label-summary-list li,
+html[data-theme] .dashboard-label-selected-chip,
+html[data-theme] .dashboard-state-option,
+html[data-theme] .vc-view,
+html[data-theme] .estadisticas-view,
+html[data-theme] .estadisticas-selector,
+html[data-theme] .estadisticas-periodos button,
+html[data-theme] .estadisticas-tabs button,
+html[data-theme] .estadisticas-tipos-grafica button {
+  color: var(--theme-ink);
+}
+
+html[data-theme] .dashboard-table-search::placeholder {
+  color: var(--theme-muted);
+}
+
+html[data-theme] .dashboard-filter-button,
+html[data-theme] .dashboard-month-menu button,
+html[data-theme] .dashboard-label-summary-list strong,
+html[data-theme] .dashboard-label-selected-chip strong,
+html[data-theme] .dashboard-label-summary-header h2,
+html[data-theme] .dashboard-state-option-clear,
+html[data-theme] .vc-heading h1,
+html[data-theme] .vc-card-title,
+html[data-theme] .vc-state i,
+html[data-theme] .estadisticas-metric strong,
+html[data-theme] .estadisticas-analisis-header h2,
+html[data-theme] .estadisticas-resumen-periodo strong,
+html[data-theme] .estadisticas-periodos button.activo,
+html[data-theme] .estadisticas-tabs button.activo,
+html[data-theme] .estadisticas-tipos-grafica button.activo,
+html[data-theme] .form-kit__card h1,
+html[data-theme] .form-kit__field input:focus + span,
+html[data-theme] .form-kit__field input:not(:placeholder-shown) + span,
+html[data-theme] .form-kit__field select:focus + span,
+html[data-theme] .form-kit__field select[required]:valid + span {
+  color: var(--theme-primary);
+}
+
+html[data-theme] .dashboard-month-menu,
+html[data-theme] .dashboard-label-summary-panel,
+html[data-theme] .dashboard-label-selected-chip,
+html[data-theme] .dashboard-table-wrap,
+html[data-theme] .vc-card,
+html[data-theme] .estadisticas-metric,
+html[data-theme] .estadisticas-analisis,
+html[data-theme] .form-kit__card {
+  box-shadow: 0 8px 24px var(--theme-shadow);
+}
+
+html[data-theme] .dashboard-header nav [class*="top-full"] {
+  border-color: var(--theme-line);
+  background: var(--theme-primary-dark);
+  box-shadow: 0 14px 28px var(--theme-shadow);
+}
+
+html[data-theme] .dashboard-header nav [class*="top-full"] button {
+  color: var(--theme-on-primary);
+}
+
+html[data-theme] .dashboard-header nav [class*="top-full"] button:hover {
+  background-color: var(--theme-primary-hover);
+}
+
+html[data-theme] .dashboard-header nav a,
+html[data-theme] .dashboard-header nav button {
+  color: var(--theme-on-primary);
+}
+
+html[data-theme] .dashboard-header nav a:hover,
+html[data-theme] .dashboard-header nav button:hover {
+  color: var(--theme-on-primary);
+}
+
+html[data-theme] [role="dialog"] nav[role="tablist"] button {
+  color: var(--theme-muted);
+}
+
+html[data-theme] [role="dialog"] nav[role="tablist"] button[aria-selected="true"] {
+  border-bottom-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+
+html[data-theme] [data-settings-content] [role="listbox"],
+html[data-theme] [data-settings-content] [role="listbox"] button {
+  border-color: var(--theme-line);
+  background-color: var(--theme-surface);
+  color: var(--theme-ink);
+}
+
+html[data-theme] [data-settings-content] [role="listbox"] button[aria-selected="true"] {
+  background-color: var(--theme-hover);
+  color: var(--theme-primary);
+}
+
+html[data-theme] .theme-preview[aria-pressed="true"] {
+  border-color: var(--theme-primary);
+  background-color: var(--theme-hover);
+}
+
+html[data-theme] .theme-preview > i,
+html[data-theme] .theme-preview > svg {
+  color: var(--theme-primary);
+}
+
+html[data-theme] .dashboard-month-menu,
+html[data-theme] .dashboard-table-search,
+html[data-theme] .dashboard-filter-button,
+html[data-theme] .dashboard-state-option,
+html[data-theme] .dashboard-label-summary-panel,
+html[data-theme] .dashboard-label-selected-chip,
+html[data-theme] .vc-card,
+html[data-theme] .vc-total,
+html[data-theme] .vc-state,
+html[data-theme] .estadisticas-metric,
+html[data-theme] .estadisticas-analisis,
+html[data-theme] .estadisticas-selector input,
+html[data-theme] .estadisticas-selector select,
+html[data-theme] .form-kit__card,
+html[data-theme] .form-kit__field input,
+html[data-theme] .form-kit__field select,
+html[data-theme] .cliente-modal,
+html[data-theme] .cliente-modal-field input,
+html[data-theme] .cliente-modal-field select {
+  border-color: var(--theme-line);
+}
+
+html[data-theme] .dashboard-table-search:focus,
+html[data-theme] .form-kit__field input:focus,
+html[data-theme] .form-kit__field select:focus,
+html[data-theme] .cliente-modal-field input:focus,
+html[data-theme] .cliente-modal-field select:focus,
+html[data-theme] .estadisticas-selector input:focus,
+html[data-theme] .estadisticas-selector select:focus {
+  border-color: var(--theme-primary);
+  box-shadow: inset 2px 0 var(--theme-accent);
+}
+
+html[data-theme] .dashboard-table td,
+html[data-theme] .dashboard-table th,
+html[data-theme] .dashboard-table-search,
+html[data-theme] .form-kit__field input,
+html[data-theme] .form-kit__field select,
+html[data-theme] .form-kit__field span,
+html[data-theme] .cliente-modal-field,
+html[data-theme] .cliente-modal-field input,
+html[data-theme] .cliente-modal-field select,
+html[data-theme] .estadisticas-selector input,
+html[data-theme] .estadisticas-selector select {
+  color: var(--theme-ink);
+}
+
+html[data-theme] .form-kit__card {
+  border-top-color: var(--theme-accent);
+}
+
+html[data-theme] .form-kit__subtitle,
+html[data-theme] .vc-heading,
+html[data-theme] .vc-details,
+html[data-theme] .dashboard-label-summary-header,
+html[data-theme] .dashboard-label-summary-list li.dashboard-label-summary-total,
+html[data-theme] .estadisticas-analisis-controles {
+  border-color: var(--theme-line);
+}
+
+html[data-theme] .form-kit__subtitle,
+html[data-theme] .form-kit__field span,
+html[data-theme] .vc-kicker,
+html[data-theme] .vc-heading p,
+html[data-theme] .vc-detail dt,
+html[data-theme] .vc-capacity-head,
+html[data-theme] .estadisticas-kicker,
+html[data-theme] .estadisticas-metric-topline,
+html[data-theme] .estadisticas-metric p,
+html[data-theme] .estadisticas-selector {
+  color: var(--theme-muted);
+}
+
+html[data-theme] .form-kit__field span {
+  background-color: var(--theme-surface);
+}
+
+html[data-theme] .form-kit__button,
+html[data-theme] .dashboard-label-summary-trigger,
+html[data-theme] .cliente-modal-save {
+  border-color: var(--theme-primary);
+  background-color: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+
+html[data-theme] .form-kit__button:hover,
+html[data-theme] .cliente-modal-save:hover:not(:disabled) {
+  background-color: var(--theme-primary-dark);
+}
+
+html[data-theme] .estadisticas-periodos button.activo,
+html[data-theme] .estadisticas-tabs button.activo,
+html[data-theme] .estadisticas-tipos-grafica button.activo {
+  background-color: var(--theme-surface);
+  color: var(--theme-primary);
+}
+
+html[data-theme] .estadisticas-linea-guia {
+  stroke: var(--theme-line);
+}
+
+html[data-theme] .estadisticas-barra,
+html[data-theme] .estadisticas-trazo,
+html[data-theme] .estadisticas-punto-linea {
+  stroke: var(--theme-primary);
+}
+
+html[data-theme] .estadisticas-barra {
+  fill: var(--theme-accent);
+}
+
+html[data-theme] .estadisticas-barra:hover {
+  fill: var(--theme-primary);
+}
+
+html[data-theme] .estadisticas-punto-linea {
+  fill: var(--theme-surface);
+}
+
+html[data-theme] .estadisticas-etiqueta-eje,
+html[data-theme] .estadisticas-vacio {
+  fill: var(--theme-muted);
+  color: var(--theme-muted);
+}
+
+html[data-theme] .vc-view {
+  --vc-green: var(--theme-primary);
+  --vc-green-dark: var(--theme-primary-dark);
+  --vc-green-light: var(--theme-accent);
+  --vc-mint: var(--theme-hover);
+  --vc-ink: var(--theme-ink);
+  --vc-muted: var(--theme-muted);
+  --vc-line: var(--theme-line);
+}
+
+html[data-theme] .estadisticas-view {
+  background-image: linear-gradient(var(--theme-line) 1px, transparent 1px), linear-gradient(90deg, var(--theme-line) 1px, transparent 1px);
+}
+
+html[data-theme] .cliente-modal-backdrop {
+  --dashboard-green: var(--theme-primary);
+  --dashboard-green-dark: var(--theme-primary-dark);
+  --dashboard-green-light: var(--theme-accent);
+  --dashboard-mint: var(--theme-hover);
+  --dashboard-ink: var(--theme-ink);
+  --dashboard-muted: var(--theme-muted);
+  --dashboard-line: var(--theme-line);
+}
+
+html[data-theme] .cliente-modal,
+html[data-theme] [role="dialog"] {
+  background-color: var(--theme-surface);
+  color: var(--theme-ink);
+  border-color: var(--theme-line);
+}
+
+html[data-theme] .cliente-modal-header,
+html[data-theme] [role="dialog"] > header,
+html[data-theme] [role="dialog"] > nav,
+html[data-theme] [role="dialog"] > footer {
+  background-color: var(--theme-surface-alt);
+  border-color: var(--theme-line);
+}
+
+html[data-theme] .cliente-modal-header {
+  background-image: linear-gradient(110deg, var(--theme-hover), var(--theme-surface) 72%);
+}
+
+html[data-theme] .cliente-modal-header h2,
+html[data-theme] .cliente-modal-field,
+html[data-theme] .cliente-modal-eyebrow,
+html[data-theme] [data-settings-content] [class*="text-[#"]:not(.theme-preview *),
+html[data-theme] [role="dialog"] > header [class*="text-[#"],
+html[data-theme] [role="dialog"] > footer [class*="text-[#"] {
+  color: var(--theme-ink) !important;
+}
+
+html[data-theme] .cliente-modal-field input,
+html[data-theme] .cliente-modal-field select,
+html[data-theme] [data-settings-content] [class*="bg-white"]:not(.theme-preview):not(.theme-preview *) {
+  background-color: var(--theme-surface-alt);
+  color: var(--theme-ink);
+}
+
+html[data-theme] .cliente-modal-actions,
+html[data-theme] .cliente-modal-close {
+  background-color: var(--theme-surface);
+  border-color: var(--theme-line);
+}
+
+html[data-theme] .cliente-modal-cancel {
+  background-color: var(--theme-surface-alt);
+  color: var(--theme-ink);
+}
+
+html[data-theme] .cliente-modal-edit {
+  border-color: var(--theme-line) !important;
+  background-color: var(--theme-hover);
+  color: var(--theme-primary);
+}
+
+html[data-theme] .cliente-modal-cancel:hover:not(:disabled),
+html[data-theme] .cliente-modal-edit:hover:not(:disabled) {
+  background-color: var(--theme-surface-alt);
+}
+
+html[data-theme] .theme-preview,
+html[data-theme] .theme-preview * {
+  color: revert;
+}
+
+html[data-theme="excel"] .dashboard,
+html[data-theme="excel"] .dashboard-main,
+html[data-theme="excel"] .vc-view,
+html[data-theme="excel"] .estadisticas-view {
+  color-scheme: light;
+}

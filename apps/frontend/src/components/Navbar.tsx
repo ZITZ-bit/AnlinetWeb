@@ -7,6 +7,7 @@ import { MenuActions } from "./navbar/MenuActions";
 import { NavLinks } from "./navbar/NavLinks";
 import { SettingsModal } from "./navbar/SettingsModal";
 import { UserMenu } from "./navbar/UserMenu";
+import { useTheme } from "@/module/ThemeProvider";
 
 function subscribeToSession(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -27,6 +28,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ onSelect }: NavbarProps) {
+  const { theme, setTheme } = useTheme();
   const usuarioNombre = useSyncExternalStore(
     subscribeToSession,
     getUsuarioNombre,
@@ -64,6 +66,8 @@ export default function Navbar({ onSelect }: NavbarProps) {
           onClose={() => setSettingsOpen(false)}
           developerMode={developerMode === true}
           onDeveloperModeChange={updateDeveloperMode}
+          selectedTheme={theme}
+          onThemeChange={setTheme}
         />
       )}
       {developerOpen && <DeveloperModal onClose={() => setDeveloperOpen(false)} />}

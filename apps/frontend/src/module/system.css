@@ -1,0 +1,37 @@
+html[data-theme="sistema"] {
+  color-scheme: light;
+  --theme-primary: #025f51;
+  --theme-primary-dark: #01483e;
+  --theme-accent: #04a777;
+  --theme-background: #f3f7f5;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #f7faf8;
+  --theme-ink: #18342f;
+  --theme-muted: #657570;
+  --theme-line: #d7e2de;
+  --theme-hover: #edf6f2;
+  --theme-scrollbar-track: #e8efec;
+  --theme-scrollbar-thumb: #7b9e93;
+  --theme-on-primary: #f5fbf8;
+  --theme-primary-hover: #0a7564;
+  --theme-shadow: rgb(17 44 37 / 16%);
+}
+
+html[data-theme="sistema"][data-color-scheme="dark"] {
+  color-scheme: dark;
+  --theme-primary: #343a40;
+  --theme-primary-dark: #212529;
+  --theme-accent: #adb5bd;
+  --theme-background: #17191c;
+  --theme-surface: #222529;
+  --theme-surface-alt: #2b2f34;
+  --theme-ink: #e9ecef;
+  --theme-muted: #adb5bd;
+  --theme-line: #454b52;
+  --theme-hover: #343a40;
+  --theme-scrollbar-track: #2b2f34;
+  --theme-scrollbar-thumb: #6c757d;
+  --theme-on-primary: #f8f9fa;
+  --theme-primary-hover: #495057;
+  --theme-shadow: rgb(0 0 0 / 40%);
+}

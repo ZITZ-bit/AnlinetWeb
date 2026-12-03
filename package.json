@@ -12,6 +12,10 @@
     "lint": "turbo run lint"
   },
   "devDependencies": {
+    "@jridgewell/remapping": "^2.3.5",
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
+    "@types/passport-jwt": "^4.0.1",
     "concurrently": "^10.0.5",
     "turbo": "^2.4.3"
   },

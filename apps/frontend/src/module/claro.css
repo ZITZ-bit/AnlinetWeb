@@ -1,0 +1,18 @@
+html[data-theme="claro"] {
+  color-scheme: light;
+  --theme-primary: #174a7e;
+  --theme-primary-dark: #10385f;
+  --theme-accent: #2d6ca8;
+  --theme-background: #f1f4f8;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #e8edf4;
+  --theme-ink: #202b3a;
+  --theme-muted: #596a80;
+  --theme-line: #cbd5e1;
+  --theme-hover: #dce7f3;
+  --theme-scrollbar-track: #e1e7ef;
+  --theme-scrollbar-thumb: #71849b;
+  --theme-on-primary: #ffffff;
+  --theme-primary-hover: #286198;
+  --theme-shadow: rgb(23 50 80 / 16%);
+}

@@ -1,9 +1,7 @@
-/* Estilos propios del login. El resto de la pantalla usa styles/auth.css */
-
-/* Inputs con span flotante */
+/* Floating-label fields for the login screen. */
 
 .input-group {
-  margin-bottom: 1.6rem;
+  margin-bottom: 1rem;
 }
 
 .input-group label {
@@ -13,35 +11,40 @@
 
 .input-group input {
   width: 100%;
-  padding: 1.3rem 0.8rem 0.6rem;
-  border-radius: 6px;
-  border: 1px solid #d1d5db;
-  font-size: 0.95rem;
+  min-height: 58px;
+  padding: 1.25rem 0.9rem 0.55rem;
+  border: 1px solid var(--theme-line, #d1d5db);
+  border-radius: 10px;
   outline: none;
+  background-color: var(--theme-surface, #ffffff);
+  color: var(--theme-ink, #111827);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-group span {
   position: absolute;
-  left: 0.8rem;
   top: 50%;
+  left: 0.75rem;
+  padding: 0 0.25rem;
   transform: translateY(-50%);
-  font-size: 0.9rem;
-  color: #6b7280;
+  background-color: var(--theme-surface, #ffffff);
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.88rem;
   pointer-events: none;
   transition: all 0.25s ease;
-  background-color: #ffffff;
-  padding: 0 0.25rem;
 }
 
 .input-group input:focus + span,
 .input-group input:valid + span {
   top: 0;
   transform: translateY(-50%);
+  color: var(--theme-primary, #111827);
   font-size: 0.7rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 650;
 }
 
 .input-group input:focus {
-  border-color: #111827;
+  border-color: var(--theme-primary, #111827);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary, #111827) 12%, transparent);
 }
